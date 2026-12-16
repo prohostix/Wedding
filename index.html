@@ -180,6 +180,16 @@ body{margin:0;background:var(--cream-deep);color:var(--ink);font-family:var(--f-
 .three>div+div::before{content:"";position:absolute;left:-3px;top:8%;bottom:8%;width:1px;background:linear-gradient(180deg,transparent,rgba(184,137,58,.4),transparent)}
 .three .lab{font-family:var(--f-caps);font-weight:600;font-size:9.5px;line-height:1.45;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);min-height:2.9em;display:flex;align-items:center;justify-content:center;text-align:center}
 .three svg{width:42px;height:42px;color:var(--gold);filter:drop-shadow(0 2px 6px rgba(120,90,50,.25))}
+.venues{display:grid;gap:10px;width:100%;margin-top:6px}
+.vrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;text-decoration:none;padding:12px 14px;border-radius:14px;border:1px solid rgba(184,137,58,.55);background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(236,214,178,.38));box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 8px 18px rgba(120,90,50,.13);transition:background .3s,transform .2s;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vrow:active{background:#f3e4c9;transform:scale(.99)}
+@media (hover:hover){.vrow:hover{background:#fbf2e2}}
+.vrow .vico{width:32px;height:32px;color:var(--gold);filter:drop-shadow(0 2px 4px rgba(120,90,50,.2))}
+.vrow .vgo{width:16px;height:16px;color:var(--gold);opacity:.85}
+.vtxt{display:grid;gap:3px;min-width:0}
+.vtag{font-family:var(--f-caps);font-weight:600;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.vrow strong{font-family:var(--f-disp);font-weight:600;font-size:16.5px;line-height:1.3;color:var(--ink)}
+.vsub{font-size:13px;line-height:1.4;color:var(--muted)}
 .invite{font-size:16.5px;line-height:1.75;color:var(--ink);margin:4px 0 0}
 .dress{font-family:var(--f-caps);font-weight:500;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0}
 /* buttons */
@@ -236,7 +246,8 @@ body{margin:0;background:var(--cream-deep);color:var(--ink);font-family:var(--f-
  <symbol id="cal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="14" width="44" height="42" rx="4"/><path d="M10 26h44M22 8v10M42 8v10"/></g><text x="32" y="48" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="20" fill="currentColor">15</text></symbol>
  <symbol id="temple" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 L32 12 M10 30 L32 12 L54 30 Z"/><path d="M16 30 L32 18 L48 30"/><path d="M8 34h48M12 34v22M52 34v22M8 56h48M24 56V42h16v14M24 42l8-6 8 6"/></g></symbol>
  <symbol id="clock" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"/><path d="M32 18v15h11"/></g></symbol>
- <symbol id="heart" viewBox="0 0 64 64"><path fill="currentColor" d="M32 56 C10 40 4 30 4 20 A13 13 0 0 1 32 14 A13 13 0 0 1 60 20 C60 30 54 40 32 56Z"/></symbol>
+   <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="heart" viewBox="0 0 64 64"><path fill="currentColor" d="M32 56 C10 40 4 30 4 20 A13 13 0 0 1 32 14 A13 13 0 0 1 60 20 C60 30 54 40 32 56Z"/></symbol>
  <symbol id="orn" viewBox="0 0 64 24"><path fill="currentColor" d="M32 21 C28 15 20 12 10 13 C15 6 25 6 32 13 C39 6 49 6 54 13 C44 12 36 15 32 21Z"/><path fill="currentColor" d="M32 12 C26 7 26 3 32 1 C38 3 38 7 32 12Z"/></symbol>
  <symbol id="spark" viewBox="-8 -8 16 16"><path fill="currentColor" d="M0 -7 L1.6 -1.6 L7 0 L1.6 1.6 L0 7 L-1.6 1.6 L-7 0 L-1.6 -1.6Z"/></symbol>
  <symbol id="lamp" viewBox="0 0 80 260"><line x1="40" y1="0" x2="40" y2="150" stroke="#a97a2d" stroke-width="2"/><circle cx="40" cy="182" r="44" fill="url(#lampglow)"/><path d="M28 152 h24 l-4 -10 h-16z" fill="#d9ab55" stroke="#a97a2d" stroke-width="1.5"/><path d="M26 152 h28 l8 14 -8 28 h-28 l-8 -28z" fill="#f0d28f" stroke="#a97a2d" stroke-width="1.5"/><path d="M30 194 h20 l3 8 h-26z" fill="#d9ab55" stroke="#a97a2d" stroke-width="1.5"/><path d="M40 202 v14" stroke="#a97a2d" stroke-width="1.5"/><path d="M40 216 l4 6 -4 6 -4 -6z" fill="#c0913f"/></symbol>
@@ -354,10 +365,22 @@ body{margin:0;background:var(--cream-deep);color:var(--ink);font-family:var(--f-
     <div class="when rv"><span class="side">Friday</span><span class="mid"><span class="num">15</span><small>January 2027</small></span><span class="side">9:30 – 10:30 AM</span></div>
     <div class="three rv">
      <div><span class="lab">Wedding Day</span><svg aria-hidden="true"><use href="#cal"/></svg><span>Friday<br>January 2027<br>(1 Makaram 1202)</span></div>
-     <div><span class="lab">Venue</span><svg aria-hidden="true"><use href="#temple"/></svg><span>Cholayil<br>Auditorium<br>Meenangadi</span></div>
+     <div><span class="lab">Venues</span><svg aria-hidden="true"><use href="#temple"/></svg><span>Temple<br>&amp;<br>Auditorium</span></div>
      <div><span class="lab">Auspicious Time</span><svg aria-hidden="true"><use href="#clock"/></svg><span>Morning<br>between 9:30<br>and 10:30</span></div>
     </div>
-    <p class="invite rv">With joy, we invite you and your family to the wedding function at Cholayil Auditorium, 54 Mile, Meenangadi, on Friday, 15 January 2027. Your blessings and presence are most welcome.</p>
+    <div class="venues rv">
+     <a class="vrow" target="_blank" rel="noopener" href="https://share.google/q3xTXsueqcaRlOP7s">
+      <svg class="vico" aria-hidden="true"><use href="#temple"/></svg>
+      <span class="vtxt"><span class="vtag">Wedding Ceremony</span><strong>Sree Malsya Avathara Mahavishnu Temple</strong><span class="vsub">Muhurtham · 9:30 – 10:30 AM</span></span>
+      <svg class="vgo" aria-hidden="true"><use href="#pin"/></svg>
+     </a>
+     <a class="vrow" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Cholayil%20Auditorium%2C%2054%20Mile%2C%20Meenangadi%2C%20Wayanad%2C%20Kerala%20673591">
+      <svg class="vico" aria-hidden="true"><use href="#heart"/></svg>
+      <span class="vtxt"><span class="vtag">Marriage Function</span><strong>Cholayil Auditorium</strong><span class="vsub">54 Mile, Meenangadi</span></span>
+      <svg class="vgo" aria-hidden="true"><use href="#pin"/></svg>
+     </a>
+    </div>
+    <p class="invite rv">With joy, we invite you and your family to the wedding ceremony at Sree Malsya Avathara Mahavishnu Temple, and the marriage function at Cholayil Auditorium, 54 Mile, Meenangadi, on Friday, 15 January 2027. Your blessings and presence are most welcome.</p>
     <p class="dress rv">Dress code · Traditional Indian attire</p>
    </section>
 
